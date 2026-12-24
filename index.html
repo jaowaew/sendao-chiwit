@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>เส้นดาวชีวิต</title>
+<meta name="claude:search" content="เว็บดูดวงไทยฟรี ใส่วันเกิด เวลาเกิด และจังหวัด แล้วได้ไทม์ไลน์ชีวิตตามทักษาเสวยอายุ จังหวะปีข้างหน้า ผังราศี สีมงคล และคำตอบคำถามยอดฮิต หน้าเว็บใช้สีประจำวันเกิดเป็นหลัก มีวงแหวน 108 ปี Thai astrology life timeline, free horoscope reading.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141317);--ink:light-dark(#17161a,#f3f1f5);--soft:light-dark(#5f5c66,#aba7b3);--line:light-dark(#dedce2,#35333b);--fill:light-dark(#f3f2f5,#211f26);--c:#2069b5;--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Anuphan,"Noto Sans Thai",Thonburi,"Leelawadee UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}h1,h2,h3{line-height:1.25;text-wrap:balance}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{background:var(--c);color:var(--on);transition:background .3s}
+.hero :focus-visible{outline-color:var(--on)}
+.brand{font-weight:700;font-size:18px;margin-bottom:24px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700;line-height:1.2}
+.hero p{margin-top:10px;max-width:34em}
+form{background:var(--bg);color:var(--ink);border-radius:14px;padding:20px;margin-top:22px;display:grid;gap:14px}
+form :focus-visible{outline-color:var(--ink)}
+label,.lb{font-size:14px;font-weight:500;display:block;margin-bottom:4px}
+input:not([type=checkbox]),select{width:100%;height:46px;border:1px solid var(--line);background:var(--fill);border-radius:8px;padding:0 12px;font-size:16px}
+.r3{display:grid;grid-template-columns:4.6em minmax(0,1fr) 5.6em;gap:8px}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;margin:0;font-size:15px}.ck input{width:20px;height:20px;accent-color:var(--ink)}
+.go{height:52px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;font-size:17px}
+#err{color:light-dark(#b3142c,#ff94a3);font-weight:500;margin:0}#err:empty{display:none}
+small,.sm{font-size:14px;color:var(--soft)}
+#ring{width:100%;max-width:500px;display:block;margin:auto}
+#ring text{font-family:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw - 12px,4px)}
+nav a{flex:none;padding:13px 12px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}nav a:hover{text-decoration:underline}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.pill{min-height:44px;border:1px solid var(--line);border-radius:99px;background:none;padding:0 16px;font-size:15px}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:clamp(27px,3.6vw,38px);font-weight:700;margin-bottom:8px}
+.lead{max-width:44em;color:var(--soft);margin-bottom:26px}
+.big{font-size:clamp(25px,3.6vw,38px);line-height:1.35;font-weight:600;max-width:24em;text-wrap:balance}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 36px;margin-top:34px}
+.facts h3{font-size:15px;color:var(--soft);font-weight:500}.facts b{display:block;font-size:20px;line-height:1.4;font-weight:600;margin:2px 0}
+.tint{background:var(--fill)}
+.st{font-size:21px;font-weight:700;margin:34px 0 4px}
+.it{display:grid;grid-template-columns:170px 8px minmax(0,1fr) auto;gap:0 18px;border-top:1px solid var(--line)}
+.it .d{padding:16px 0;font-weight:600;line-height:1.45}.it .d span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.it i{background:var(--p)}.it .x{padding:16px 0;max-width:44em}.x .ev{margin-top:12px;display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.ev b{font-weight:600}.ev small{display:block}
+.fit{flex:none;align-self:start;margin:12px 0;min-width:88px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:none;font-size:14px}
+.ev .fit{margin:0}.fit[aria-pressed=true]{background:var(--c);color:var(--on);border-color:var(--c);font-weight:600}
+#score{position:sticky;top:50px;z-index:3;background:var(--bg);padding:10px 0;font-weight:600;font-size:18px}
+#score progress{display:block;width:100%;height:8px;margin-top:6px;accent-color:var(--c)}
+.scroll{overflow-x:auto}#life{min-width:900px;position:relative}
+.lr{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;font-size:14px}.lr>b{position:sticky;left:0;z-index:2;background:var(--fill);font-weight:500;line-height:1.3;padding:5px 6px 5px 0;align-self:stretch;display:flex;align-items:center}
+.tr{position:relative;height:30px;border-bottom:1px solid var(--line)}.tr.m{height:48px}
+.tr button{position:absolute;top:5px;bottom:5px;border:0;border-radius:3px;padding:0;min-width:5px;background:var(--p);color:var(--q);font-size:13px;overflow:hidden;white-space:nowrap}
+.tr.m button{top:2px;bottom:2px;border-radius:0}
+.now{position:absolute;top:0;bottom:-1px;width:2px;background:var(--ink);z-index:1;pointer-events:none}
+.tr span{position:absolute;font-size:13px;color:var(--soft);transform:translateX(-50%)}
+#pick{min-height:58px;margin-top:16px;font-size:17px}
+.big2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 64px;align-items:center}
+#wheel{width:100%;max-width:470px;margin:auto;display:block}
+.trait{border-top:1px solid var(--line);padding:14px 0}.trait b{display:block;font-size:18px}
+table{border-collapse:collapse;width:100%;margin-top:18px;font-size:15px}td,th{text-align:left;padding:8px 8px 8px 0;border-top:1px solid var(--line);font-weight:400}th{color:var(--soft);font-size:14px}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 0;min-height:44px}details p{padding:0 0 18px;max-width:46em}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.sw div{background:var(--p);color:var(--q);padding:20px 16px;min-height:150px;display:flex;flex-direction:column}
+.sw b{font-size:20px}.sw span{font-size:14px;margin-top:auto}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px 56px}.lv li{list-style:none;border-top:1px solid var(--line);padding:10px 0}.lv li b{font-weight:600}
+footer{font-size:14px}
+@media(max-width:860px){.two,.big2{grid-template-columns:minmax(0,1fr)}#ring{max-width:390px}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.it{grid-template-columns:8px minmax(0,1fr) auto;gap:0 12px}.it i{grid-row:1/3}.it .d{grid-column:2;grid-row:1;padding:14px 0 0}.it .x{grid-column:2/4;grid-row:2;padding:4px 0 16px}.it>.fit{grid-column:3;grid-row:1}.lr{grid-template-columns:88px minmax(0,1fr);font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="hero band"><div class="in">
+<p class="brand">เส้นดาวชีวิต</p>
+<div class="two"><div>
+<h1>ชีวิตที่ผ่านมา และปีที่กำลังจะมา</h1>
+<p>ใส่วันเกิดแล้วเช็กก่อนว่าอดีตตรงไหม จากนั้นค่อยดูข้างหน้า อ่านได้ทุกหน้า ฟรี ไม่ต้องสมัคร</p>
+<form id="f" novalidate>
+<div><label for="nm">ชื่อเล่น</label><input id="nm" maxlength="30" autocomplete="off"></div>
+<div><span class="lb">วันเกิด</span><div class="r3"><input id="dd" inputmode="numeric" maxlength="2" placeholder="วัน" aria-label="วันที่เกิด"><select id="mm" aria-label="เดือนเกิด"></select><input id="yy" inputmode="numeric" maxlength="4" placeholder="พ.ศ." aria-label="ปีเกิด พ.ศ."></div></div>
+<div class="r2"><div><label for="tt">เวลาเกิด (24 ชม.)</label><input id="tt" inputmode="numeric" maxlength="5" placeholder="เช่น 09:30"></div><div><label for="pv">จังหวัดที่เกิด</label><select id="pv"></select></div></div>
+<label class="ck"><input type="checkbox" id="nt">ไม่ทราบเวลาเกิด หรือเกิดต่างประเทศ</label>
+<p id="err" role="alert"></p>
+<button class="go">ดูดวงของฉัน</button>
+<small>คำนวณในเครื่องของคุณ วันเกิดไม่ถูกส่งไปที่ไหน</small>
+</form></div>
+<svg id="ring" viewBox="0 0 500 500" role="img" aria-label="วงแหวนดาวเสวยอายุ 108 ปี"></svg>
+</div></div></header>
+<nav aria-label="หัวข้อ"><a href="#you">ภาพรวม</a><a href="#past">ที่ผ่านมา</a><a href="#lifechart">เส้นชีวิต</a><a href="#ahead">ข้างหน้า</a><a href="#worklove">งาน เงิน รัก</a><a href="#chart">ผังดวง</a><a href="#ask">คำถาม</a><a href="#lucky">สีมงคล</a></nav>
+<main>
+<section class="band" id="you"><div class="in"><div class="bar" id="who"></div><div id="sum"></div><div class="bar" style="margin:30px 0 0"><button class="pill" id="copy">คัดลอกสรุป</button><button class="pill" id="card" hidden>บันทึกการ์ดเป็นรูป</button><span class="sm" id="msg" role="status"></span></div></div></section>
+<section class="band" id="past" style="padding-top:0"><div class="in"><h2>ที่ผ่านมา ตรงไหม</h2><p class="lead">กด "ตรง" ข้อที่ใช่ ข้อที่ไม่ใช่ก็ปล่อยไว้ เว็บจำให้เฉพาะในเครื่องนี้</p><div id="score"></div><div id="tl"></div></div></section>
+<section class="band tint" id="lifechart"><div class="in"><h2>ทั้งชีวิตในเส้นเดียว</h2><p class="lead">แถบบนคือดาวที่เสวยอายุ แถบล่างคือจังหวะของแต่ละเรื่อง กดที่แถบเพื่ออ่าน เลื่อนซ้ายขวาได้</p><div class="scroll" id="ls" tabindex="0" aria-label="แผนภูมิเส้นชีวิต"><div id="life"></div></div><p id="pick" role="status"></p></div></section>
+<section class="band" id="ahead"><div class="in"><h2>ข้างหน้า</h2><p class="lead">ช่วงที่น่าจะง่ายและช่วงที่ต้องใช้แรง ไม่มีอะไรตายตัว คุณยังเป็นคนเลือก</p><div class="bar" id="span"></div><div class="bar" id="area"></div><div id="next"></div></div></section>
+<section class="band tint" id="worklove"><div class="in"><h2>งาน เงิน และความรัก</h2><p class="lead">จังหวะดีครั้งล่าสุด และครั้งต่อ ๆ ไป</p><div class="lv" id="lv"></div></div></section>
+<section class="band" id="chart"><div class="in"><h2>ผังดวงวันเกิด</h2><div class="big2"><svg id="wheel" viewBox="0 0 480 480" role="img" aria-label="ผังราศีจักร"></svg><div id="traits"></div></div></div></section>
+<section class="band tint" id="ask"><div class="in"><h2>เรื่องที่อยากถาม</h2><p class="lead">คำตอบคิดจากดวงของคุณ</p><div id="qa"></div></div></section>
+<section class="band" id="lucky"><div class="in"><h2>สีและวันมงคล</h2><p class="lead" id="lk"></p><div class="sw" id="sw"></div></div></section>
+</main>
+<footer class="band tint"><div class="in sm">
+<p>ใช้หลักทักษาเสวยอายุและดาวแทรก (รอบ 108 ปี) ร่วมกับตำแหน่งดาวพฤหัสบดีและดาวเสาร์จริงบนราศีแบบนิรายนะ (ลาหิรี) ผลจึงอาจต่างจากตำราสุริยยาตร์เล็กน้อย</p>
+<p style="margin-top:8px">อ่านเพื่อความสนุกและทบทวนตัวเอง ไม่ใช่คำแนะนำทางการแพทย์ กฎหมาย หรือการลงทุน</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="data.js"></script><script src="calc.js"></script><script src="app.js"></script>
+</body></html>
