@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>ดวงคู่ เส้นดาวชีวิต</title>
+<meta name="description" content="ดูดวงคู่ฟรี ใส่วันเกิดสองคน แล้วดูว่าเข้ากันเรื่องไหน และช่วงไหนดีพร้อมกัน">
+<meta property="og:title" content="ดวงคู่ เส้นดาวชีวิต"><meta property="og:description" content="ใส่วันเกิดสองคน แล้วดูว่าเข้ากันเรื่องไหน"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f2872b' stroke-width='7'/%3E%3Cpath d='M16 1v14' stroke='%2317161a' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141317);--ink:light-dark(#17161a,#f3f1f5);--soft:light-dark(#5f5c66,#aba7b3);--line:light-dark(#dedce2,#35333b);--fill:light-dark(#f3f2f5,#211f26);--good:light-dark(#1f7d46,#4bb878);--hard:light-dark(#7444a8,#a67bd6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Anuphan,"Noto Sans Thai",Thonburi,"Leelawadee UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.25;text-wrap:balance}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(25px,3.4vw,34px);margin-bottom:18px}h3{font-size:18px}
+.band{padding:clamp(30px,5vw,60px) max(5vw,16px)}.in{max-width:1100px;margin:auto}.tint{background:var(--fill)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:500;margin-bottom:8px}#people{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:22px}
+fieldset{margin:0;border:0;border-top:12px solid var(--a);background:var(--bg);border-radius:10px;padding:16px;display:grid;gap:12px}#s2{border-top-color:var(--b)}
+legend{float:left;font-weight:700;font-size:18px;padding:0}label,.lb{font-size:14px;font-weight:500;display:block;margin-bottom:4px}
+input,select{width:100%;height:46px;border:1px solid var(--line);background:var(--fill);border-radius:8px;padding:0 10px;font-size:16px}
+.r3{display:grid;grid-template-columns:3.6em minmax(0,1fr) 4.8em;gap:8px}
+.go{height:52px;width:100%;margin-top:18px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;font-size:17px}
+#err{color:light-dark(#b3142c,#ff94a3);font-weight:500;margin-top:12px}#err:empty{display:none}
+small,.sm{font-size:14px;color:var(--soft)}
+#mode{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}.pill{min-height:44px;border:1px solid var(--line);border-radius:99px;background:none;padding:0 16px;font-size:15px}.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:center}#pic{width:100%;display:block}#pic text{font-family:inherit}
+#head{font-size:clamp(22px,2.8vw,31px);font-weight:600;line-height:1.45;text-wrap:balance}
+#day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#day div{background:var(--p);color:var(--q);padding:clamp(22px,4vw,44px) max(5vw,16px)}#day small{color:inherit;display:block}#day b{font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.5}
+.tp{display:grid;grid-template-columns:230px minmax(0,1fr);gap:6px 32px;border-top:1px solid var(--line);padding:18px 0}.tp>div>b{font-size:18px;display:block}.tp p b{font-weight:600}
+.m{display:flex;gap:4px;margin:6px 0 2px;max-width:150px}.m i{flex:1;height:10px;border-radius:3px;background:var(--line)}.m .on{background:var(--ink)}
+.lr{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;font-size:14px}.lr b{font-weight:500;overflow-wrap:anywhere;line-height:1.3;padding:4px 8px 4px 0}
+.tr{position:relative;height:38px;border-bottom:1px solid var(--line)}.tr i{position:absolute;top:7px;bottom:7px;border-radius:3px;min-width:4px}.g{background:var(--good)}.h{background:var(--hard);opacity:.85}.x{background:var(--ink)}.tr .h{top:22px}.tr .g{bottom:18px}.tr span{position:absolute;top:8px;transform:translateX(-50%);font-size:13px;color:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:12px;font-size:14px}.key i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-right:6px}
+#when{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;margin-top:26px}#when b{font-weight:600}
+@media(max-width:760px){.top,#when{grid-template-columns:minmax(0,1fr)}.tp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#people,#day{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band tint"><div class="in"><a class="back" href="./">‹ กลับไปดูดวงของฉัน</a><h1>ดวงคู่</h1><p>ใส่วันเกิดสองคน แล้วดูว่าเข้ากันเรื่องไหน และเรื่องไหนต้องปรับกัน</p>
+<form id="f" novalidate><div id="people"></div><p id="err" role="alert"></p><button class="go">ดูดวงคู่</button></form>
+<p class="sm" style="margin-top:10px">วันเกิดอยู่ในเครื่องนี้เท่านั้น ไม่ถูกส่งไปที่ไหน</p></div></header>
+<main><section class="band" id="res"><div class="in"><p class="sm" id="eg">ผลตัวอย่างของมะลิกับต้น (ชื่อสมมุติ) ใส่วันเกิดด้านบนเพื่อดูคู่ของคุณ</p><div id="mode" role="group" aria-label="ความสัมพันธ์"></div>
+<div class="top"><svg id="pic" viewBox="0 0 640 380" role="img" aria-label="วงกลมสองวงซ้อนกัน แสดงจำนวนเรื่องที่เข้ากันง่าย"></svg><p id="head"></p></div></div></section>
+<section id="day" aria-label="เข้ากันตามวันเกิด"></section>
+<section class="band"><div class="in"><h2>เข้ากันเรื่องไหนบ้าง</h2><div id="topics"></div><p class="sm" id="note"></p></div></section>
+<section class="band tint"><div class="in"><h2>ช่วงเวลาใน 10 ปีข้างหน้า</h2><p class="key"><span><i class="g"></i>ช่วงดี</span><span><i class="h"></i>ช่วงที่ต้องดูแล</span><span><i class="x"></i>ดีพร้อมกัน</span></p><div id="time"></div><div id="when"></div></div></section></main>
+<footer class="band"><p class="in sm">ดูจากทักษาวันเกิดและตำแหน่งดาวของทั้งสองคน อ่านเพื่อความสนุกและใช้เป็นเรื่องชวนคุย ไม่ได้ตัดสินว่าใครควรคบกับใคร</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="data.js"></script><script src="calc.js"></script><script src="duo.js"></script></body></html>

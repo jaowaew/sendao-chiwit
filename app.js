@@ -203,7 +203,7 @@ function who() {
 }
 $('who').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.id === 'del') { if (b.dataset.y) { store.people = store.people.filter(p => p !== R.p); store.cur = store.people[0]?.id; save(); show(store.people[0] || SAMPLE); } else { b.dataset.y = 1; b.textContent = 'กดอีกครั้งเพื่อลบ'; } return; }
+  if (b.id === 'del') { if (b.dataset.y) { store.people = store.people.filter(p => p !== R.p); store.cur = store.people[0]?.id; save(); try { localStorage.removeItem('sendao-duo'); } catch {} show(store.people[0] || SAMPLE); } else { b.dataset.y = 1; b.textContent = 'กดอีกครั้งเพื่อลบ'; } return; }
   const p = store.people.find(x => x.id === b.dataset.id) || SAMPLE; store.cur = p.id; save(); show(p);
 });
 function show(p) {
