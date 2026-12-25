@@ -66,14 +66,21 @@ $('f').addEventListener('submit', e => {
 // ---------- ผลดวง ----------
 const nowEv = r => r.evs.filter(v => v.s <= r.now && r.now < v.e);
 const next = (r, f, n = 1) => r.evs.filter(v => v.s > r.now && f(v)).slice(0, n);
-const subText = v => SUB[v.k][stageOf(v.age)];
+// ผู้ใช้อายุต่ำกว่า 18 เห็นช่วงหลังอายุ 18 เฉพาะประโยคคู่ดาว ซึ่งใช้ได้ทุกวัย
+const subText = (r, v) => {
+  const s = stageOf(v.age), pair = PAIR[v.main][v.k];
+  if (v.age < 5) return BABY[v.k];
+  if (r.minor && s > 1) return pair;
+  return `${pair} ${SUB[v.k][s]} ${ROLE[r.role[v.k]][s < 2 ? 0 : s < 4 ? 1 : 2]}`;
+};
+const tryText = (r, v) => TRY[v.k][r.minor || v.age < 18 ? 0 : 1];
 const best = r => `พ.ศ. ${r.best.y + 543}`;
 function sum(r) {
   const n = nowEv(r), hard = n.filter(v => v.good < 0), good = n.filter(v => v.good > 0), nx = next(r, v => v.good > 0)[0];
   const head = r.asc === null ? `${SIGNS[r.moon][2]}` : `${SIGNS[r.ref][1]} แต่ข้างใน${SIGNS[r.moon][2]}`;
   const F = [];
   if (r.main) F.push(['บทใหญ่ตอนนี้', `${P[r.main.k].n}เสวยอายุ`, `${MAIN[r.main.k]} ถึง ${my(r.main.e)}`]);
-  if (r.sub) F.push(['ช่วงนี้', `${P[r.sub.k].n}แทรก ถึง ${my(r.sub.e)}`, subText({...r.sub, age:r.age})]);
+  if (r.sub) F.push(['ช่วงนี้', `${P[r.sub.k].n}แทรก ถึง ${my(r.sub.e)}`, subText(r, r.sub) + '<br><b class="try">ลองทำ:</b> ' + tryText(r, r.sub)]);
   if (good[0]) F.push(['กำลังหนุน', good[0].t, `ถึง ${my(good[0].e)} ${good[0].adv}`]);
   if (hard[0]) F.push(['ต้องใช้แรง', hard[0].t, `ผ่อนลงราว ${my(hard[0].e)} ${hard[0].adv}`]);
   if (nx) F.push(['กำลังจะมา', nx.t, `เริ่มราว ${my(nx.s)} ${nx.adv}`]);
@@ -90,7 +97,7 @@ function past(r) {
     const s = stageOf(v.age), end = all[i + 1]?.s ?? Infinity, small = v.age < 5;
     if (s !== st) { st = s; o += `<h3 class="st">${STG[s]}</h3>`; }
     const ev = small ? [] : r.evs.filter(e => e.s >= v.s && e.s < end && e.s < r.now);
-    o += `<div class="it" style="${css(v.k)}"><div class="d">${span(v)}<span>${ages(r, v)}${v.e > r.now ? ' ตอนนี้' : ''}</span></div><i></i><div class="x"><p>${subText(v)}${s ? ' ' + ROLE[r.role[v.k]] : ''}${small ? ' <small>ยังเล็กเกินจะจำได้ ลองถามคนที่บ้าน</small>' : ''}</p>${ev.map(e => `<div class="ev"><p><b>${e.t}</b><small>${span(e)}</small></p>${fit(e.key + '@' + my(e.s), e.t)}</div>`).join('')}</div>${small ? '' : fit('sub@' + my(v.s), span(v))}</div>`;
+    o += `<div class="it" style="${css(v.k)}"><div class="d">${span(v)}<span>${ages(r, v)}${v.e > r.now ? ' ตอนนี้' : ''}</span></div><i></i><div class="x"><p>${subText(r, v)}${small ? ' <small>ยังเล็กเกินจะจำได้ ลองถามคนที่บ้าน</small>' : ''}</p>${ev.map(e => `<div class="ev"><p><b>${e.t}</b><small>${span(e)}</small></p>${fit(e.key + '@' + my(e.s), e.t)}</div>`).join('')}</div>${small ? '' : fit('sub@' + my(v.s), span(v))}</div>`;
   });
   $('tl').innerHTML = o; score();
 }
@@ -115,7 +122,7 @@ function life(r) {
   o += row('อายุ', [1, 2, 3, 4, 5, 6, 7, 8].map(i => `<span style="left:${i * 10 / max * 100}%">${i * 10}</span>`).join(''));
   o += row('ดาวเสวยอายุ', r.mains.filter(v => ageAt(r.born, v.s) < max).map(v => btn(v, css(v.k), P[v.k].n, `<b>${P[v.k].n}เสวยอายุ</b> ${span(v)}<br>${MAIN[v.k]}`)).join(''), 'm');
   const CC = {'ช่วงหนัก':'sat','งานหนักแต่คุ้ม':'sat','บ้านต้องใช้แรง':'sat','ทดสอบคำสัญญา':'sat','แรงที่ลงเห็นผล':'merc','การงาน':'jup','การเงิน':'jup','ความรัก':'mars','บ้าน':'venus','เดินทาง':'venus'};
-  for (const n of ROWS) o += row(n, r.evs.filter(v => v.row === n && v.age < max).map(v => btn(v, css(CC[n]), '', `<b>${v.t}</b> ${span(v)} ${ages(r, v)}<br>${v.adv}`)).join(''));
+  for (const n of ROWS) if (!r.minor || !['การเงิน', 'ความรัก', 'ทดสอบคำสัญญา'].includes(n)) o += row(n, r.evs.filter(v => v.row === n && v.age < max).map(v => btn(v, css(CC[n]), '', `<b>${v.t}</b> ${span(v)} ${ages(r, v)}<br>${v.adv}`)).join(''));
   $('life').innerHTML = o;
   const i = r.mains.indexOf(r.main); $('pick').innerHTML = i >= 0 && r.age < max ? bars[i] : 'กดที่แถบเพื่ออ่าน';
   $('ls').scrollLeft = Math.max(0, r.age / max * 780 - 180);
@@ -125,17 +132,18 @@ $('life').addEventListener('click', e => { const b = e.target.closest('button');
 const pills = (el, list, cur) => { $(el).innerHTML = list.map(([v, n]) => `<button class="pill" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${n}</button>`).join(''); };
 function ahead(r) {
   pills('span', [[3, '3 ปี'], [10, '10 ปี'], [90, 'ทั้งหมด']], spanY);
-  pills('area', [['all', 'ทุกเรื่อง'], ...Object.entries(AREAS)], area);
+  pills('area', [['all', 'ทุกเรื่อง'], ...Object.entries(AREAS).filter(([k]) => !r.minor || (k !== 'love' && k !== 'money'))], area);
   const end = r.now + spanY * YR;
   const l = [...r.evs.filter(v => v.e > r.now && v.s < end).map(v => ({...v, c:v.good > 0 ? 'merc' : 'sat'})),
-    ...r.subs.filter(v => v.s > r.now && v.s < end && v.age < 90).map(v => ({...v, a:'self', c:v.k, t:`เข้าช่วง${P[v.k].n}แทรก`, adv:subText(v) + ' ' + ROLE[r.role[v.k]]}))]
+    ...r.subs.filter(v => v.s > r.now && v.s < end && v.age < 90).map(v => ({...v, a:'self', c:v.k, t:`เข้าช่วง${P[v.k].n}แทรก`, adv:subText(r, v), tip:tryText(r, v)}))]
     .filter(v => area === 'all' || v.a === area).sort((a, b) => a.s - b.s);
-  $('next').innerHTML = l.map(v => `<div class="it" style="${css(v.c)}"><div class="d">${v.s <= r.now ? 'ตอนนี้ – ' + my(v.e) : span(v)}<span>${ages(r, v)}</span></div><i></i><div class="x"><b>${v.t}</b><p>${v.adv}</p></div><small style="padding:16px 0">${AREAS[v.a]}</small></div>`).join('') || '<p>ไม่มีจังหวะเด่นของเรื่องนี้ในช่วงที่เลือก ลองดูให้ไกลขึ้น</p>';
+  $('next').innerHTML = l.map(v => `<div class="it" style="${css(v.c)}"><div class="d">${v.s <= r.now ? 'ตอนนี้ – ' + my(v.e) : span(v)}<span>${ages(r, v)}</span></div><i></i><div class="x"><b>${v.t}</b>${v.tip ? `<p>${v.adv}</p>` : ''}<p><b class="try">ลองทำ:</b> ${v.tip || v.adv}</p></div><small style="padding:16px 0">${AREAS[v.a]}</small></div>`).join('') || '<p>ไม่มีจังหวะเด่นของเรื่องนี้ในช่วงที่เลือก ลองดูให้ไกลขึ้น</p>';
 }
 $('span').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { spanY = +b.dataset.v; ahead(R); } });
 $('area').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { area = b.dataset.v; ahead(R); } });
 
 function worklove(r) {
+  $('worklove').hidden = r.minor; document.querySelector('nav a[href="#worklove"]').hidden = r.minor;
   $('lv').innerHTML = ['work', 'money', 'love'].map(a => {
     const g = r.evs.filter(v => v.a === a && v.good > 0 && v.age < 85), prev = g.filter(v => v.e <= r.now).at(-1), cur = g.filter(v => v.s <= r.now && v.e > r.now), nx = g.filter(v => v.s > r.now).slice(0, 4);
     const li = (n, v) => `<li><small>${n}</small><br><b>${span(v)}</b> ${ages(r, v)}<br>${v.t}</li>`;
@@ -179,7 +187,7 @@ function qa(r) {
 }
 function lucky(r) {
   $('lk').textContent = `คุณเกิด${P[r.day].day} เลขประจำตัวคือ ${P[r.day].no} สีด้านล่างมาจากทักษาวันเกิด`;
-  $('sw').innerHTML = [[3, 'ศรี', 'เงินและเสน่ห์'], [2, 'เดช', 'ความมั่นใจ วันเจรจา'], [6, 'มนตรี', 'ให้ผู้ใหญ่เอ็นดู'], [7, 'กาลกิณี', 'สีที่ควรเลี่ยง']].map(([i, n, u]) => { const k = r.ring[i]; return `<div style="${css(k)}"><b>สี${P[k].col}</b>${n}: ${u}<span>${P[k].day} เลข ${P[k].no}</span></div>`; }).join('');
+  $('sw').innerHTML = [[3, 'ศรี', r.minor ? 'เรื่องดี ๆ และความเอ็นดู' : 'เงินและเสน่ห์'], [2, 'เดช', 'ความมั่นใจ วันเจรจา'], [6, 'มนตรี', 'ให้ผู้ใหญ่เอ็นดู'], [7, 'กาลกิณี', 'สีที่ควรเลี่ยง']].map(([i, n, u]) => { const k = r.ring[i]; return `<div style="${css(k)}"><b>สี${P[k].col}</b>${n}: ${u}<span>${P[k].day} เลข ${P[k].no}</span></div>`; }).join('');
 }
 
 function who() {
@@ -192,7 +200,7 @@ $('who').addEventListener('click', e => {
   const p = store.people.find(x => x.id === b.dataset.id) || SAMPLE; store.cur = p.id; save(); show(p);
 });
 function show(p) {
-  R = read(p); ring(R.day, R.age); who(); sum(R); past(R); life(R); ahead(R); worklove(R); wheel(R); qa(R); lucky(R); $('msg').textContent = '';
+  R = read(p); if (R.minor && (area === 'love' || area === 'money')) area = 'all'; ring(R.day, R.age); who(); sum(R); past(R); life(R); ahead(R); worklove(R); wheel(R); qa(R); lucky(R); $('msg').textContent = '';
 }
 
 // ---------- แชร์ ----------

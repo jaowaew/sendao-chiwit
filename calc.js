@@ -67,9 +67,10 @@ function read(p, now = Date.now()) {
     if (EV['j' + j]) hit('j' + j, time);
     if (s === 12 || s < 3) hit('heavy', time); else if (EV['s' + s]) hit('s' + s, time);
   }
-  const evs = [];
+  const evs = [], minor = ageAt(born, now) < 18;
   for (const [k, l] of Object.entries(run)) l.forEach((r, i) => {
     const E = EV[k], age = ageAt(born, r.s);
+    if (minor && (E.a === 'love' || E.a === 'money')) return; // ผู้ใช้อายุต่ำกว่า 18 ไม่แสดงความรักและการเงิน
     if ((E.a === 'love' && age < 18) || (E.a === 'work' && (age < 18 || age >= 70)) || (E.a === 'money' && age < 16)) return;
     evs.push({key:k, ...E, t:E.t[i % E.t.length], s:r.s, e:r.e, age});
   });
@@ -88,6 +89,6 @@ function read(p, now = Date.now()) {
     years.push({y:q, sc, why:[...why]});
   }
   const best = years.reduce((a, b) => b.sc > a.sc ? b : a);
-  return {p, born, now, age:ageAt(born, now), day, ring, role, mains, subs, at, asc, moon, moonSure, ref, evs, best, years,
+  return {p, born, now, minor, age:ageAt(born, now), day, ring, role, mains, subs, at, asc, moon, moonSure, ref, evs, best, years,
     main:mains.find(v => v.s <= now && now < v.e), sub:subs.find(v => v.s <= now && now < v.e)};
 }
