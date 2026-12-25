@@ -9,4 +9,7 @@
 
 เปิดใช้: วางทั้ง 4 ไฟล์ไว้โฟลเดอร์เดียวกัน แล้วเปิด `index.html` (ต้องต่อเน็ตเพื่อโหลดฟอนต์และ astronomy-engine)
 
-หน้าตัวอย่าง: https://claude.ai/artifact/CJhGMX8TRQderHVXkwzkdB
+เว็บจริง (หลังเปิด Pages): https://jaowaew.github.io/sendao-chiwit/
+
+## เปิด GitHub Pages
+Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save

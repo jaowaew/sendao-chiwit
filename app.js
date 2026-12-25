@@ -219,9 +219,16 @@ function draw() {
   for (const f of R.facts.slice(-3)) { y = txt(f[0], y, 30, 400); y = txt(f[1], y, 42, 600) + 16; }
   g.font = `600 32px ${F}`; g.fillText('เส้นดาวชีวิต', 80, 1290); return c;
 }
-if (window.claude?.use) claude.use('downloads').then(d => { if (!d) return; $('card').hidden = false; $('card').addEventListener('click', async () => {
-  try { await document.fonts.ready; const b = await new Promise(r => draw().toBlob(r, 'image/png')); await d.save({filename:'sendao.png', data:b}); $('msg').textContent = 'บันทึกแล้ว'; } catch { $('msg').textContent = 'ยังไม่ได้บันทึกรูป'; }
-}); }).catch(() => {});
+const cardFile = async () => { await document.fonts.ready; return new Promise(r => draw().toBlob(r, 'image/png')); };
+const cardBtn = send => { $('card').hidden = false; $('card').addEventListener('click', async () => {
+  try { await send(await cardFile()); $('msg').textContent = 'สร้างรูปแล้ว'; } catch { $('msg').textContent = 'ยังไม่ได้บันทึกรูป'; }
+}); };
+if (window.claude?.use) claude.use('downloads').then(d => { if (d) cardBtn(b => d.save({filename:'sendao.png', data:b})); }).catch(() => {});
+else cardBtn(async b => { // เว็บทั่วไป เช่น GitHub Pages: มือถือเปิดหน้าต่างแชร์ คอมดาวน์โหลดไฟล์
+  const f = new File([b], 'sendao.png', {type:'image/png'});
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:[f]})) return navigator.share({files:[f]});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'sendao.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+});
 globalThis.__draw = draw;
 
 show(store.people.find(p => p.id === store.cur) || SAMPLE);
