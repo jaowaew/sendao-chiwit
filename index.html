@@ -80,7 +80,7 @@ footer{font-size:14px}
 <p class="brand">เส้นดาวชีวิต</p>
 <div class="two"><div>
 <h1>ชีวิตที่ผ่านมา และปีที่กำลังจะมา</h1>
-<p>ใส่วันเกิดแล้วเช็กก่อนว่าอดีตตรงไหม จากนั้นค่อยดูข้างหน้า อ่านได้ทุกหน้า ฟรี ไม่ต้องสมัคร</p>
+<p>ใส่วันเกิด แล้วลองดูว่าเรื่องที่ผ่านมาตรงไหม จากนั้นค่อยดูดวงข้างหน้า ดูฟรีทั้งหมด ไม่ต้องสมัคร</p>
 <form id="f" novalidate>
 <div><label for="nm">ชื่อเล่น</label><input id="nm" maxlength="30" autocomplete="off"></div>
 <div><span class="lb">วันเกิด</span><div class="r3"><input id="dd" inputmode="numeric" maxlength="2" placeholder="วัน" aria-label="วันที่เกิด"><select id="mm" aria-label="เดือนเกิด"></select><input id="yy" inputmode="numeric" maxlength="4" placeholder="พ.ศ." aria-label="ปีเกิด พ.ศ."></div></div>
@@ -88,19 +88,19 @@ footer{font-size:14px}
 <label class="ck"><input type="checkbox" id="nt">ไม่ทราบเวลาเกิด หรือเกิดต่างประเทศ</label>
 <p id="err" role="alert"></p>
 <button class="go">ดูดวงของฉัน</button>
-<small>คำนวณในเครื่องของคุณ วันเกิดไม่ถูกส่งไปที่ไหน</small>
+<small>วันเกิดของคุณอยู่ในเครื่องนี้เท่านั้น ไม่ถูกส่งไปที่ไหน</small>
 </form></div>
 <svg id="ring" viewBox="0 0 500 500" role="img" aria-label="วงแหวนดาวเสวยอายุ 108 ปี"></svg>
 </div></div></header>
 <nav aria-label="หัวข้อ"><a href="#you">ภาพรวม</a><a href="#past">ที่ผ่านมา</a><a href="#lifechart">เส้นชีวิต</a><a href="#ahead">ข้างหน้า</a><a href="#worklove">งาน เงิน รัก</a><a href="#chart">ผังดวง</a><a href="#ask">คำถาม</a><a href="#lucky">สีมงคล</a></nav>
 <main>
 <section class="band" id="you"><div class="in"><div class="bar" id="who"></div><div id="sum"></div><div class="bar" style="margin:30px 0 0"><button class="pill" id="copy">คัดลอกสรุป</button><button class="pill" id="card" hidden>บันทึกการ์ดเป็นรูป</button><span class="sm" id="msg" role="status"></span></div></div></section>
-<section class="band" id="past" style="padding-top:0"><div class="in"><h2>ที่ผ่านมา ตรงไหม</h2><p class="lead">กด "ตรง" ข้อที่ใช่ ข้อที่ไม่ใช่ก็ปล่อยไว้ เว็บจำให้เฉพาะในเครื่องนี้</p><div id="score"></div><div id="tl"></div></div></section>
-<section class="band tint" id="lifechart"><div class="in"><h2>ทั้งชีวิตในเส้นเดียว</h2><p class="lead">แถบบนคือดาวที่เสวยอายุ แถบล่างคือจังหวะของแต่ละเรื่อง กดที่แถบเพื่ออ่าน เลื่อนซ้ายขวาได้</p><div class="scroll" id="ls" tabindex="0" aria-label="แผนภูมิเส้นชีวิต"><div id="life"></div></div><p id="pick" role="status"></p></div></section>
-<section class="band" id="ahead"><div class="in"><h2>ข้างหน้า</h2><p class="lead">ช่วงที่น่าจะง่ายและช่วงที่ต้องใช้แรง ไม่มีอะไรตายตัว คุณยังเป็นคนเลือก</p><div class="bar" id="span"></div><div class="bar" id="area"></div><div id="next"></div></div></section>
-<section class="band tint" id="worklove"><div class="in"><h2>งาน เงิน และความรัก</h2><p class="lead">จังหวะดีครั้งล่าสุด และครั้งต่อ ๆ ไป</p><div class="lv" id="lv"></div></div></section>
+<section class="band" id="past" style="padding-top:0"><div class="in"><h2>เรื่องที่ผ่านมา ตรงไหม</h2><p class="lead">ข้อไหนตรงให้กดปุ่ม "ตรง" ข้อไหนไม่ตรงก็ข้ามไปได้เลย</p><div id="score"></div><div id="tl"></div></div></section>
+<section class="band tint" id="lifechart"><div class="in"><h2>เส้นชีวิตของคุณ</h2><p class="lead">แต่ละแถบสีคือช่วงที่เรื่องนั้นเด่น กดที่แถบเพื่ออ่าน และเลื่อนซ้ายขวาดูช่วงอื่นได้</p><div class="scroll" id="ls" tabindex="0" aria-label="แผนภูมิเส้นชีวิต"><div id="life"></div></div><p id="pick" role="status"></p></div></section>
+<section class="band" id="ahead"><div class="in"><h2>ดวงข้างหน้า</h2><p class="lead">แถบสีเขียวคือช่วงดี แถบสีม่วงคือช่วงที่ต้องดูแลเป็นพิเศษ แถบสีเทาคือช่วงที่ดาวแทรกเปลี่ยน</p><div class="bar" id="span"></div><div class="bar" id="area"></div><div id="next"></div></div></section>
+<section class="band tint" id="worklove"><div class="in"><h2>การงาน การเงิน และความรัก</h2><p class="lead">ช่วงดีที่ผ่านมา และช่วงดีที่จะมาถึง</p><div class="lv" id="lv"></div></div></section>
 <section class="band" id="chart"><div class="in"><h2>ผังดวงวันเกิด</h2><div class="big2"><svg id="wheel" viewBox="0 0 480 480" role="img" aria-label="ผังราศีจักร"></svg><div id="traits"></div></div></div></section>
-<section class="band tint" id="ask"><div class="in"><h2>เรื่องที่อยากถาม</h2><p class="lead">คำตอบคิดจากดวงของคุณ</p><div id="qa"></div></div></section>
+<section class="band tint" id="ask"><div class="in"><h2>เรื่องที่อยากถาม</h2><p class="lead">กดที่คำถามเพื่อดูคำตอบจากดวงของคุณ</p><div id="qa"></div></div></section>
 <section class="band" id="lucky"><div class="in"><h2>สีและวันมงคล</h2><p class="lead" id="lk"></p><div class="sw" id="sw"></div></div></section>
 </main>
 <footer class="band tint"><div class="in sm">

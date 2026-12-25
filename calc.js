@@ -83,7 +83,7 @@ function read(p, now = Date.now()) {
     let sc = 0; const why = new Set();
     for (let mm = 0; mm < 12; mm++) {
       const x = Date.UTC(q, mm, 15);
-      for (const v of evs) if (v.s <= x && x < v.e) { sc += v.good; if (v.good > 0) why.add(v.row); }
+      for (const v of evs) if (v.s <= x && x < v.e) { sc += v.good; if (v.good > 0 && v.a !== 'self') why.add({far:'การเดินทาง', home:'บ้าน'}[v.a] || AREAS[v.a]); }
       const sb = subs.find(v => v.s <= x && x < v.e); if (sb) sc += RS[role[sb.k]] || 0;
     }
     years.push({y:q, sc, why:[...why]});
